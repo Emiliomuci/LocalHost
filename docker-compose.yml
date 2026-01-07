@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Kevinamor1207   # Cambia esto a tu contraseña
+      MYSQL_DATABASE: testdb                  # Base de datos inicial opcional
+      MYSQL_USER: user                        # Usuario opcional
+      MYSQL_PASSWORD: user_password           # Contraseña del usuario opcional
+    ports:
+      - "3307:3306"  # Puerto para conexiones MySQL desde tu PC
+    volumes:
+      - ./data:/var/lib/mysql                 # Persistencia de datos
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 32M
+    ports:
+      - "8080:80"   # Acceso desde navegador: http://localhost:8080
+
